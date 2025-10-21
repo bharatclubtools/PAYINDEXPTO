@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Truecaller Style Notification Mobile Full Width</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+  }
+  #notification-wrapper {
+    display: none;
+    width: 100vw;
+    max-width: 380px;
+    background: white;
+    border-radius: 14px;
+    border: 1.8px solid #008060;
+    box-shadow: 0 10px 18px rgb(0 128 96 / 30%);
+    color: #222;
+    user-select: none;
+    flex-direction: column;
+    font-size: 13.5px;
+  }
+  #header {
+    background: #008060;
+    color: white;
+    padding: 7px 18px;
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 14px 14px 0 0;
+  }
+  #close-btn {
+    font-size: 20px;
+    cursor: pointer;
+  }
+  #content {
+    padding: 14px 18px 18px 18px;
+  }
+  #bank-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  #bank-icon {
+    width: 28px;
+    height: 28px;
+    background-color: #004d99;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    font-size: 12.5px;
+    line-height: 28px;
+    text-align: center;
+    margin-right: 12px;
+  }
+  #bank-name {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    color: #222;
+  }
+  #verified-badge {
+    width: 16px;
+    height: 16px;
+    background: #2196f3;
+    border-radius: 50%;
+    margin-left: 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #verified-badge svg {
+    fill: white;
+    width: 11px;
+    height: 11px;
+  }
+  #verified-text {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #008060;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  #amount {
+    color: #2e7d32;
+    font-weight: 900;
+    font-size: 19px;
+    margin: 10px 0 6px 0;
+  }
+  #transaction {
+    font-size: 12.8px;
+    color: #4b4b4b;
+  }
+  #transaction strong {
+    font-weight: 700;
+  }
+  #actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px 12px 20px;
+    border-top: 1px solid #ddd;
+  }
+  button.action {
+    border: none;
+    background: none;
+    font-weight: 600;
+    color: #008060;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  button.action:hover {
+    text-decoration: underline;
+  }
+  button.action + button.action {
+    border-left: 1px solid #c4c4c4;
+    padding-left: 15px;
+    margin-left: 15px;
+  }
+  #payment-form {
+    width: 100vw;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+  }
+  #payment-form select,
+  #payment-form input {
+    font-size: 13.5px;
+    padding: 7px 9px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1.5px solid #ccc;
+    outline: none;
+  }
+  #payment-form select:focus,
+  #payment-form input:focus {
+    border-color: #008060;
+  }
+  #payment-form button {
+    background-color: #008060;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 9px;
+    padding: 12px 0;
+    border: none;
+    cursor: pointer;
+  }
+  #payment-form button:hover {
+    background-color: #005634;
+  }
+</style>
+</head>
+<body>
+
+<div id="notification-wrapper" role="alert" aria-live="assertive" aria-atomic="true" >
+  <div id="header">
+    <span><strong>truecaller</strong> Business Chat · <span id="notif-time">--:--</span></span>
+    <span id="close-btn" role="button" tabindex="0" aria-label="Close notification">&times;</span>
+  </div>
+  <div id="content">
+    <div id="bank-info">
+      <div id="bank-icon">AU</div>
+      <div>
+        <div id="bank-name">AU Bank
+          <span id="verified-badge" title="Verified Business" aria-label="Verified Business">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 20.6 7.4l-1.4-1.4z"/></svg>
+          </span>
+        </div>
+        <div id="verified-text">VERIFIED BUSINESS</div>
+      </div>
+    </div>
+    <div id="amount">+ ₹22,000</div>
+    <div id="transaction">IMPS transfer from <strong>Bhartipay</strong> to Account <strong>2894</strong></div>
+    <div id="actions">
+      <button id="mark-read" class="action">MARK AS READ</button>
+      <button id="view-profile" class="action">VIEW PROFILE</button>
+    </div>
+  </div>
+</div>
+
+<form id="payment-form" aria-label="Send Payment Form">
+  <select id="bank-select" required aria-required="true">
+    <option value="" disabled selected>Select Bank</option>
+    <option value="AU Bank" data-code="AU" data-color="#004d99">AU Bank</option>
+    <option value="HDFC Bank" data-code="HDFC" data-color="#0080ff">HDFC Bank</option>
+    <option value="SBI Bank" data-code="SBI" data-color="#4caf50">SBI Bank</option>
+    <option value="ICICI Bank" data-code="ICICI" data-color="#f57c00">ICICI Bank</option>
+    <option value="Axis Bank" data-code="Axis" data-color="#d32f2f">Axis Bank</option>
+    <option value="Kotak Mahindra Bank" data-code="Kotak" data-color="#9c27b0">Kotak Mahindra Bank</option>
+    <option value="Yes Bank" data-code="Yes" data-color="#43a047">Yes Bank</option>
+    <option value="IDFC Bank" data-code="IDFC" data-color="#0288d1">IDFC Bank</option>
+    <option value="Indian Bank" data-code="Indn" data-color="#1976d2">Indian Bank</option>
+    <option value="Punjab National Bank" data-code="PNB" data-color="#7cb342">Punjab National Bank</option>
+  </select>
+  <input type="number" id="amount-input" placeholder="Enter Amount (₹)" required min="1" />
+  <button type="submit">Send Payment</button>
+</form>
+
+<script>
+function updateTime() {
+  const d = new Date();
+  let h = d.getHours() % 12 || 12;
+  const m = d.getMinutes().toString().padStart(2, '0');
+  const ampm = d.getHours() >= 12 ? 'pm' : 'am';
+  document.getElementById('notif-time').textContent = `${h}:${m} ${ampm}`;
+}
+
+const notificationWrapper = document.getElementById('notification-wrapper');
+const bankIcon = document.getElementById('bank-icon');
+const bankName = document.getElementById('bank-name');
+const amountEl = document.getElementById('amount');
+const transactionText = document.getElementById('transaction');
+const paymentForm = document.getElementById('payment-form');
+const bankSelect = document.getElementById('bank-select');
+const amountInput = document.getElementById('amount-input');
+const closeBtn = document.getElementById('close-btn');
+const markReadBtn = document.getElementById('mark-read');
+const viewProfileBtn = document.getElementById('view-profile');
+
+paymentForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const selectedOption = bankSelect.options[bankSelect.selectedIndex];
+  const bankCode = selectedOption.getAttribute('data-code');
+  const bankColor = selectedOption.getAttribute('data-color');
+  const bankNameText = selectedOption.value;
+  const amount = amountInput.value;
+
+  bankIcon.textContent = bankCode;
+  bankIcon.style.backgroundColor = bankColor;
+  bankName.firstChild.textContent = bankNameText + ' ';
+  amountEl.textContent = '+ ₹' + Number(amount).toLocaleString('en-IN');
+  transactionText.innerHTML = 'IMPS transfer from <strong>Bhartipay</strong> to Account <strong>2894</strong>';
+
+  updateTime();
+
+  notificationWrapper.style.display = 'flex';
+  paymentForm.style.display = 'none';
+});
+
+closeBtn.addEventListener('click', () => {
+  notificationWrapper.style.display = 'none';
+  paymentForm.style.display = 'flex';
+});
+
+markReadBtn.addEventListener('click', () => {
+  notificationWrapper.style.display = 'none';
+  paymentForm.style.display = 'flex';
+});
+
+viewProfileBtn.addEventListener('click', () => {
+  alert('Profile view coming soon!');
+});
+
+updateTime();
+</script>
+
+</body>
+</html>
